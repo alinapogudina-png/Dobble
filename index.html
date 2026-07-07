@@ -21,6 +21,7 @@
         
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 13px; color: #b3b3b3;}
+        .label-with-btn { display: flex; justify-content: space-between; align-items: center; }
         input[type="url"], input[type="text"], input[type="number"], select, textarea {
             width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #4a2b75;
             background-color: #2b1055; color: #fff; box-sizing: border-box; font-family: 'Poppins', sans-serif;
@@ -40,10 +41,14 @@
             font-size: 16px; font-weight: 700; transition: 0.2s; box-shadow: 0 4px 15px rgba(249, 168, 38, 0.4);
         }
         button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(249, 168, 38, 0.6); }
+        .upload-btn {
+            background: #4a2b75; color: #fff; padding: 5px 12px; font-size: 12px; 
+            font-weight: 500; box-shadow: none;
+        }
         
         #generated-code { height: 100px; margin-top: 10px; color: #a7d129; font-family: monospace; font-size: 11px;}
         .copyright { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.5); }
-        .hint { font-size: 11px; color: #888; margin-top: 4px; }
+        .hint { font-size: 11px; color: #999; margin-top: 4px; }
     </style>
 </head>
 <body>
@@ -51,6 +56,7 @@
     <div class="editor-panel">
         <h1>Dobble Editor</h1>
         
+        <h3>Основные настройки</h3>
         <div class="flex-row">
             <div class="form-group" style="flex:1;">
                 <label>Язык интерфейса</label>
@@ -71,7 +77,6 @@
                 <input type="text" id="gameTitle" value="DOBBLE: ANIMALS">
             </div>
         </div>
-
         <div class="flex-row">
             <div class="form-group" style="flex:1;">
                 <label>Таймер на раунд (сек)</label>
@@ -88,14 +93,17 @@
             </div>
         </div>
 
+        <h3>Изображения</h3>
         <div class="form-group">
-            <label>Фон игры (URL)</label>
-            <input type="url" id="bgUrl" value="https://i.postimg.cc/YC2444xJ/c2e0f3488a952d3919c4760ef825a1d6-6bda3094-8489-4e0b-ba9d-f743ed80a410.jpg">
-            <div class="hint">Оставьте поле пустым, чтобы фон был полностью прозрачным.</div>
+            <div class="label-with-btn"><label>Фон игры</label><button class="upload-btn" onclick="document.getElementById('file-bg').click()">Загрузить</button></div>
+            <input type="text" id="bgUrl" value="https://i.postimg.cc/YC2444xJ/c2e0f3488a952d3919c4760ef825a1d6-6bda3094-8489-4e0b-ba9d-f743ed80a410.jpg">
+            <div class="hint">Можно вставить URL или загрузить файл. Оставьте пустым для прозрачного фона.</div>
         </div>
-
         <div class="form-group">
-            <label>Картинки для игры (URLs, 1 строчка = 1 картинка)</label>
+            <div class="label-with-btn">
+                <label>Картинки для игры (<span id="img-counter">0/14</span>)</label>
+                <button class="upload-btn" onclick="document.getElementById('file-images').click()">Загрузить</button>
+            </div>
             <textarea id="imagesList">https://i.postimg.cc/PJdVGzm1/10.png
 https://i.postimg.cc/ZnJskFrD/11.png
 https://i.postimg.cc/vTG2RLrF/12.png
@@ -107,13 +115,13 @@ https://i.postimg.cc/rm1ZYYtz/5.png
 https://i.postimg.cc/rm1ZYYt1/6.png
 https://i.postimg.cc/j5H3kkJ4/8.png
 https://i.postimg.cc/B6T7ww1N/9.png</textarea>
-            <div class="hint">Математика: Идеально 11 картинок (тогда будет по 6 картинок на круге). Можно вставить любое количество от 3 и выше, код сам подстроит сложность!</div>
+            <div class="hint">Идеально 11-14 картинок. Мин. 3.</div>
         </div>
 
         <h3>Финал игры</h3>
         <div class="form-group">
-            <label>Картинка при победе (URL)</label>
-            <input type="url" id="winImg" value="https://raw.githubusercontent.com/twitter/twemoji/master/assets/svg/1f3c6.svg">
+            <div class="label-with-btn"><label>Картинка при победе</label><button class="upload-btn" onclick="document.getElementById('file-win').click()">Загрузить</button></div>
+            <input type="text" id="winImg" value="https://raw.githubusercontent.com/twitter/twemoji/master/assets/svg/1f3c6.svg">
         </div>
         <div class="form-group">
             <label>Текст при победе</label>
@@ -121,7 +129,7 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
         </div>
         
         <button id="copyBtn" onclick="copyCode()" style="width: 100%; margin-top:20px;">Сгенерировать и Скопировать код</button>
-        <textarea id="generated-code" readonly placeholder="Здесь появится готовый код для Genially..."></textarea>
+        <textarea id="generated-code" readonly placeholder="Здесь появится готовый код..."></textarea>
     </div>
 
     <div class="preview-panel">
@@ -130,18 +138,74 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
         <p class="copyright">©2026 Alina Pogudina @ELT_workshop</p>
     </div>
 
+    <!-- Hidden file inputs -->
+    <input type="file" id="file-bg" accept="image/*" style="display:none;">
+    <input type="file" id="file-win" accept="image/*" style="display:none;">
+    <input type="file" id="file-images" accept="image/*" multiple style="display:none;">
+
     <script>
-        function getInputs() {
-            let imgRaw = document.getElementById('imagesList').value.split('\n').map(s=>s.trim()).filter(s=>s);
-            // Защита от дурака: минимум 3 картинки
-            if(imgRaw.length < 3) {
-                imgRaw = [
-                    "https://i.postimg.cc/PJdVGzm1/10.png",
-                    "https://i.postimg.cc/ZnJskFrD/11.png",
-                    "https://i.postimg.cc/vTG2RLrF/12.png"
-                ];
+        const MAX_IMAGES = 14;
+
+        // --- Image Upload Logic ---
+        function fileToBase64(file, callback) {
+            const reader = new FileReader();
+            reader.onload = () => callback(reader.result);
+            reader.onerror = error => console.error('Error reading file:', error);
+            reader.readAsDataURL(file);
+        }
+
+        function setupImageUpload(inputId, targetId) {
+            document.getElementById(inputId).addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    fileToBase64(file, (base64) => {
+                        document.getElementById(targetId).value = base64;
+                        debounceGenerate();
+                    });
+                }
+            });
+        }
+        
+        setupImageUpload('file-bg', 'bgUrl');
+        setupImageUpload('file-win', 'winImg');
+
+        document.getElementById('file-images').addEventListener('change', (event) => {
+            const files = event.target.files;
+            const textarea = document.getElementById('imagesList');
+            const currentImages = textarea.value.split('\n').map(s => s.trim()).filter(s => s);
+            
+            if (currentImages.length + files.length > MAX_IMAGES) {
+                alert(`Ошибка: Максимальное количество картинок - ${MAX_IMAGES}. Вы пытаетесь добавить ${files.length} к уже имеющимся ${currentImages.length}.`);
+                return;
             }
 
+            let processedFiles = 0;
+            for (const file of files) {
+                fileToBase64(file, (base64) => {
+                    const currentText = textarea.value.trim();
+                    textarea.value = (currentText ? currentText + '\n' : '') + base64;
+                    processedFiles++;
+                    if(processedFiles === files.length) {
+                         updateImageCounter();
+                         debounceGenerate();
+                    }
+                });
+            }
+        });
+
+        function updateImageCounter() {
+            const textarea = document.getElementById('imagesList');
+            const count = textarea.value.split('\n').map(s => s.trim()).filter(s => s).length;
+            document.getElementById('img-counter').innerText = `${count}/${MAX_IMAGES}`;
+        }
+        document.getElementById('imagesList').addEventListener('input', updateImageCounter);
+        // --- End of Image Upload Logic ---
+
+        function getInputs() {
+            let imgRaw = document.getElementById('imagesList').value.split('\n').map(s=>s.trim()).filter(s=>s).slice(0, MAX_IMAGES);
+            if(imgRaw.length < 3) {
+                imgRaw = ["https://i.postimg.cc/PJdVGzm1/10.png","https://i.postimg.cc/ZnJskFrD/11.png","https://i.postimg.cc/vTG2RLrF/12.png"];
+            }
             return {
                 lang: document.getElementById('uiLang').value,
                 title: document.getElementById('gameTitle').value,
@@ -157,343 +221,119 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
 
         function generateCode() {
             const conf = getInputs();
-            // Если ссылка пустая - прозрачный фон, иначе картинка на весь экран
             let bgCss = conf.bgUrl ? `background: url('${conf.bgUrl}') center/cover no-repeat;` : `background: transparent;`;
-
             const safeHtmlCode = `<!DOCTYPE html>
 <html lang="${conf.lang.toLowerCase()}">
 <head>
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@600;800&display=swap');
-    
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
-    
     #elt-app { position: absolute; inset: 0; font-family: 'Poppins', sans-serif; ${bgCss} user-select: none; box-sizing: border-box; display: flex; flex-direction: column; }
     * { box-sizing: border-box; }
-
-    /* ВЕРХНЯЯ ПАНЕЛЬ С ЖЕЛЕЗОБЕТОННЫМ ЦЕНТРИРОВАНИЕМ И СТИЛЯМИ */
     .elt-topbar { position: relative; width: 100%; height: 80px; display: flex; align-items: center; pointer-events: none; z-index: 10; margin-top: 15px;}
-    
     .elt-title-box { position: absolute !important; left: 25px !important; background: #fff !important; border-radius: 30px !important; padding: 6px 20px !important; font-family: 'Fredoka One', cursive !important; font-size: 26px !important; color: #6a0dad !important; box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important; border: 3px solid #6a0dad !important; white-space: nowrap !important; line-height: 1.2 !important; min-width: max-content !important; letter-spacing: 1px !important;}
-    
-    /* СЕРДЕЧКИ СТРОГО ПО ЦЕНТРУ ЭКРАНА */
     .elt-lives { position: absolute !important; left: 50% !important; transform: translateX(-50%) !important; font-size: 32px !important; color: #ff4757 !important; display: flex !important; gap: 8px !important; white-space: nowrap !important;}
-    
     .elt-timer-box { display: ${conf.useTimer ? 'flex' : 'none'} !important; position: absolute !important; right: 25px !important; background: #fff !important; border-radius: 30px !important; padding: 6px 20px !important; font-family: 'Fredoka One', cursive !important; font-size: 26px !important; color: #6a0dad !important; box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important; border: 3px solid #6a0dad !important; white-space: nowrap !important; line-height: 1.2 !important; min-width: max-content !important;}
-    
-    /* Игровая зона */
     .elt-playarea { flex: 1; display: flex; justify-content: center; align-items: center; gap: 5vw; position: relative; overflow: hidden; padding-bottom: 20px;}
-    
-    /* Круги Доббль - всегда белые, с настраиваемой обводкой */
     .elt-circle { width: 42vw; max-width: 450px; aspect-ratio: 1/1; background: #fff !important; border-radius: 50% !important; border: 8px solid ${conf.circleColor} !important; box-shadow: 0 10px 30px rgba(0,0,0,0.15), inset 0 0 20px rgba(0,0,0,0.05) !important; position: relative; transition: transform 0.3s;}
     .elt-circle.shake { animation: wrongShake 0.4s; border-color: #ff4757 !important; }
-    
     @keyframes wrongShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
-
-    /* Картинки внутри кругов: Плавное дыхание и аккуратный hover */
-    .elt-item { 
-        position: absolute; width: 22%; height: 22%; object-fit: contain; cursor: pointer; pointer-events: auto;
-        left: var(--x); top: var(--y);
-        transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--scale));
-        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s;
-        animation: gentleTwitch 4s infinite ease-in-out alternate;
-        animation-delay: var(--delay);
-    }
-    .elt-item:hover { 
-        transform: translate(-50%, -50%) rotate(var(--rot)) scale(calc(var(--scale) + 0.15)) !important; 
-        filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3)); 
-        z-index: 5; 
-    }
-    
-    @keyframes gentleTwitch { 
-        0% { transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--scale)); }
-        100% { transform: translate(-50%, -50%) rotate(calc(var(--rot) + 5deg)) scale(calc(var(--scale) + 0.05)); }
-    }
-
-    /* ФЕЙЕРВЕРКИ (Искры) */
-    .elt-spark {
-        position: absolute; width: 14px; height: 14px; border-radius: 50%; pointer-events: none; z-index: 100;
-        animation: sparkExplode 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    }
-    @keyframes sparkExplode {
-        0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-        100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; }
-    }
-
-    /* Экраны Overlay */
+    .elt-item { position: absolute; width: 22%; height: 22%; object-fit: contain; cursor: pointer; pointer-events: auto; left: var(--x); top: var(--y); transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--scale)); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s; animation: gentleTwitch 4s infinite ease-in-out alternate; animation-delay: var(--delay); }
+    .elt-item:hover { transform: translate(-50%, -50%) rotate(var(--rot)) scale(calc(var(--scale) + 0.15)) !important; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3)); z-index: 5; }
+    @keyframes gentleTwitch { 0% { transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--scale)); } 100% { transform: translate(-50%, -50%) rotate(calc(var(--rot) + 5deg)) scale(calc(var(--scale) + 0.05)); } }
+    .elt-spark { position: absolute; width: 14px; height: 14px; border-radius: 50%; pointer-events: none; z-index: 100; animation: sparkExplode 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+    @keyframes sparkExplode { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; } }
     .elt-overlay { position: absolute; inset: 0; background: rgba(43, 16, 85, 0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 50; text-align: center; padding: 20px; transition: 0.5s; pointer-events: auto;}
     .elt-hidden { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; z-index: -10 !important; }
-    
-    /* ИСПРАВЛЕНИЯ ДЛЯ GENIALLY (Защита от обрезания) */
     .elt-o-title { color: #f9a826; font-family: 'Fredoka One', cursive; font-size: clamp(30px, 6vw, 60px) !important; line-height: 1.2 !important; margin-bottom: 30px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); max-width: 95% !important; text-align: center !important;}
     .elt-o-title.red { color: #ff4757; }
     .elt-o-img { width: 200px; height: 200px; object-fit: contain; margin-bottom: 20px; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-    
     .elt-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #f9a826, #ff7e5f) !important; color: #fff !important; font-family: 'Fredoka One', cursive !important; font-size: 28px !important; padding: 15px 40px !important; border: none !important; border-radius: 40px !important; cursor: pointer !important; transition: 0.2s !important; box-shadow: 0 8px 20px rgba(249, 168, 38, 0.5) !important; pointer-events: auto !important; white-space: nowrap !important; min-width: max-content !important; }
     .elt-btn:hover { transform: scale(1.05) translateY(-5px) !important; }
-    
     @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
 </style>
 </head>
 <body>
 <div id="elt-app">
-    
     <div class="elt-topbar">
         <div class="elt-title-box">${conf.title}</div>
         <div class="elt-lives" id="elt-lives">❤️❤️❤️</div>
         <div class="elt-timer-box" id="elt-timer-text">00:15</div>
     </div>
-
-    <div class="elt-playarea">
-        <div class="elt-circle" id="circle-left"></div>
-        <div class="elt-circle" id="circle-right"></div>
-    </div>
-
-    <!-- Start Screen -->
-    <div id="screen-start" class="elt-overlay">
-        <div class="elt-o-title">${conf.title}</div>
-        <div class="elt-btn" id="btn-start">START</div>
-    </div>
-
-    <!-- Game Over Screen -->
-    <div id="screen-over" class="elt-overlay elt-hidden">
-        <div class="elt-o-title red" id="lbl-over">GAME OVER</div>
-        <div class="elt-btn" id="btn-try">Try Again</div>
-    </div>
-
-    <!-- Win Screen -->
-    <div id="screen-win" class="elt-overlay elt-hidden">
-        <img src="${conf.winImg}" class="elt-o-img">
-        <div class="elt-o-title" style="color:#2ecc71;">${conf.winText}</div>
-    </div>
-
+    <div class="elt-playarea"><div class="elt-circle" id="circle-left"></div><div class="elt-circle" id="circle-right"></div></div>
+    <div id="screen-start" class="elt-overlay"><div class="elt-o-title">${conf.title}</div><div class="elt-btn" id="btn-start">START</div></div>
+    <div id="screen-over" class="elt-overlay elt-hidden"><div class="elt-o-title red" id="lbl-over">GAME OVER</div><div class="elt-btn" id="btn-try">Try Again</div></div>
+    <div id="screen-win" class="elt-overlay elt-hidden"><img src="${conf.winImg}" class="elt-o-img"><div class="elt-o-title" style="color:#2ecc71;">${conf.winText}</div></div>
 <script>
 (function(){
-    const dict = {
-        EN: { start: "START", over: "GAME OVER", try: "Try Again" },
-        RU: { start: "ИГРАТЬ", over: "ИГРА ОКОНЧЕНА", try: "Повторить" },
-        ES: { start: "JUGAR", over: "FIN DEL JUEGO", try: "Reintentar" },
-        FR: { start: "JOUER", over: "FIN DE PARTIE", try: "Réessayer" },
-        DE: { start: "START", over: "SPIEL VORBEI", try: "Nochmal" },
-        IT: { start: "INIZIA", over: "FINE DEL GIOCO", try: "Riprova" },
-        PT: { start: "JOGAR", over: "FIM DE JOGO", try: "Tentar de novo" },
-        PL: { start: "START", over: "KONIEC GRY", try: "Spróbuj ponownie" },
-        TR: { start: "BAŞLA", over: "OYUN BİTTİ", try: "Tekrar Dene" }
-    };
+    const dict = { EN: { start: "START", over: "GAME OVER", try: "Try Again" }, RU: { start: "ИГРАТЬ", over: "ИГРА ОКОНЧЕНА", try: "Повторить" }, ES: { start: "JUGAR", over: "FIN DEL JUEGO", try: "Reintentar" }, FR: { start: "JOUER", over: "FIN DE PARTIE", try: "Réessayer" }, DE: { start: "START", over: "SPIEL VORBEI", try: "Nochmal" }, IT: { start: "INIZIA", over: "FINE DEL GIOCO", try: "Riprova" }, PT: { start: "JOGAR", over: "FIM DE JOGO", try: "Tentar de novo" }, PL: { start: "START", over: "KONIEC GRY", try: "Spróbuj ponownie" }, TR: { start: "BAŞLA", over: "OYUN BİTTİ", try: "Tekrar Dene" } };
     const lang = dict['${conf.lang}'] || dict['EN'];
-    document.getElementById('btn-start').innerText = lang.start;
-    document.getElementById('lbl-over').innerText = lang.over;
-    document.getElementById('btn-try').innerText = lang.try;
-
+    document.getElementById('btn-start').innerText = lang.start; document.getElementById('lbl-over').innerText = lang.over; document.getElementById('btn-try').innerText = lang.try;
     const RAW_IMAGES = ${JSON.stringify(conf.images)};
-    const USE_TIMER = ${conf.useTimer};
-    const TIME_MAX = ${conf.timeSec};
-
+    const USE_TIMER = ${conf.useTimer}; const TIME_MAX = ${conf.timeSec};
     const game = {
-        roundsList: [], currentRound: 0,
-        lives: 3, time: TIME_MAX, timerInt: null,
-        isPlaying: false, 
-        circleL: document.getElementById('circle-left'),
-        circleR: document.getElementById('circle-right'),
-        appArea: document.getElementById('elt-app'),
-        
-        init: function() {
-            let shuffled = [...RAW_IMAGES].sort(()=>Math.random()-0.5);
-            this.roundsList = shuffled; 
-
-            document.getElementById('btn-start').addEventListener('click', () => this.startGame());
-            document.getElementById('btn-try').addEventListener('click', () => this.restartRound());
-        },
-
+        roundsList: [], currentRound: 0, lives: 3, time: TIME_MAX, timerInt: null, isPlaying: false, 
+        circleL: document.getElementById('circle-left'), circleR: document.getElementById('circle-right'), appArea: document.getElementById('elt-app'),
+        init: function() { this.roundsList = [...RAW_IMAGES].sort(()=>Math.random()-0.5); document.getElementById('btn-start').addEventListener('click', () => this.startGame()); document.getElementById('btn-try').addEventListener('click', () => this.restartRound()); },
         updateUI: function() {
             document.getElementById('elt-lives').innerText = "❤️".repeat(this.lives) || "💔";
             if(USE_TIMER) {
-                let m = Math.floor(this.time / 60);
-                let s = this.time % 60;
-                document.getElementById('elt-timer-text').innerText = (m<10?"0"+m:m) + ":" + (s<10?"0"+s:s);
-                if(this.time <= 5) document.getElementById('elt-timer-text').style.color = "red";
-                else document.getElementById('elt-timer-text').style.color = "#6a0dad";
+                let m=Math.floor(this.time/60), s=this.time%60; document.getElementById('elt-timer-text').innerText=(m<10?"0"+m:m)+":"+(s<10?"0"+s:s);
+                document.getElementById('elt-timer-text').style.color = this.time <= 5 ? "red" : "#6a0dad";
             }
         },
-
-        startGame: function() {
-            document.getElementById('screen-start').classList.add('elt-hidden');
-            this.currentRound = 0;
-            this.lives = 3;
-            this.buildRound();
-        },
-
-        restartRound: function() {
-            document.getElementById('screen-over').classList.add('elt-hidden');
-            this.lives = 3; 
-            this.buildRound(); 
-        },
-
+        startGame: function() { document.getElementById('screen-start').classList.add('elt-hidden'); this.currentRound = 0; this.lives = 3; this.buildRound(); },
+        restartRound: function() { document.getElementById('screen-over').classList.add('elt-hidden'); this.lives = 3; this.buildRound(); },
         startTimer: function() {
             clearInterval(this.timerInt);
             this.timerInt = setInterval(() => {
-                if(!this.isPlaying) return;
-                this.time--;
-                this.updateUI();
-                if(this.time <= 0) {
-                    clearInterval(this.timerInt);
-                    this.isPlaying = false;
-                    this.lives = 0; 
-                    this.updateUI();
-                    document.getElementById('screen-over').classList.remove('elt-hidden');
-                }
+                if(!this.isPlaying) return; this.time--; this.updateUI();
+                if(this.time <= 0) { clearInterval(this.timerInt); this.isPlaying = false; this.lives = 0; this.updateUI(); document.getElementById('screen-over').classList.remove('elt-hidden'); }
             }, 1000);
         },
-
         buildRound: function() {
-            if(this.currentRound >= this.roundsList.length) {
-                this.win();
-                return;
-            }
-
-            this.isPlaying = true;
-            if(USE_TIMER) {
-                this.time = TIME_MAX;
-                this.updateUI();
-                this.startTimer();
-            } else {
-                this.updateUI();
-            }
-
+            if(this.currentRound >= this.roundsList.length) return this.win();
+            this.isPlaying = true; if(USE_TIMER) { this.time = TIME_MAX; this.updateUI(); this.startTimer(); } else { this.updateUI(); }
             let targetImg = this.roundsList[this.currentRound];
             let wrongPool = RAW_IMAGES.filter(img => img !== targetImg).sort(()=>Math.random()-0.5);
-
-            let maxWrongNeededTotal = wrongPool.length;
-            let wrongPerCircle = Math.min(5, Math.floor(maxWrongNeededTotal / 2)); 
-
-            let leftWrong = wrongPool.slice(0, wrongPerCircle);
-            let rightWrong = wrongPool.slice(wrongPerCircle, wrongPerCircle * 2);
-
-            let leftItems = [targetImg, ...leftWrong].sort(()=>Math.random()-0.5);
-            let rightItems = [targetImg, ...rightWrong].sort(()=>Math.random()-0.5);
-
-            this.renderCircle(this.circleL, leftItems, targetImg);
-            this.renderCircle(this.circleR, rightItems, targetImg);
+            let wrongPerCircle = Math.min(5, Math.floor(wrongPool.length / 2));
+            let leftWrong = wrongPool.slice(0, wrongPerCircle), rightWrong = wrongPool.slice(wrongPerCircle, wrongPerCircle * 2);
+            let leftItems = [targetImg, ...leftWrong].sort(()=>Math.random()-0.5), rightItems = [targetImg, ...rightWrong].sort(()=>Math.random()-0.5);
+            this.renderCircle(this.circleL, leftItems, targetImg); this.renderCircle(this.circleR, rightItems, targetImg);
         },
-
         renderCircle: function(container, items, target) {
-            container.innerHTML = '';
-            container.classList.remove('shake');
-            
-            let total = items.length;
-            
+            container.innerHTML = ''; container.classList.remove('shake');
             items.forEach((img, i) => {
-                let el = document.createElement('img');
-                el.src = img;
-                el.className = 'elt-item';
-                el.dataset.val = img; // Сохраняем значение для проверки совпадений
-                
-                let r = 0; let angle = 0;
-                if(i > 0) {
-                    r = 32; 
-                    angle = (i - 1) * (360 / (total - 1)); 
-                }
-                
-                let randomAngle = angle + (Math.random() - 0.5) * 30; 
-                let randomR = r + (Math.random() - 0.5) * 10;
-                
-                let rad = randomAngle * Math.PI / 180;
-                let x = 50 + randomR * Math.cos(rad);
-                let y = 50 + randomR * Math.sin(rad);
-                
-                let scale = 0.8 + Math.random() * 0.4; 
-                let rot = (Math.random() - 0.5) * 60;  
-                
-                // Передаем параметры в CSS
-                el.style.setProperty('--x', x + '%');
-                el.style.setProperty('--y', y + '%');
-                el.style.setProperty('--rot', rot + 'deg');
-                el.style.setProperty('--scale', scale);
-                el.style.setProperty('--delay', (Math.random() * 2) + 's');
-
-                el.onclick = () => {
-                    if(!this.isPlaying) return;
-                    if(img === target) {
-                        this.handleCorrect(target);
-                    } else {
-                        this.handleWrong(container);
-                    }
-                };
-                
+                let el = document.createElement('img'); el.src = img; el.className = 'elt-item'; el.dataset.val = img;
+                let r=0, angle=0; if(i>0){r=32; angle=(i-1)*(360/(items.length-1));}
+                let randomAngle = angle+(Math.random()-0.5)*30, randomR = r+(Math.random()-0.5)*10;
+                let rad = randomAngle * Math.PI / 180, x = 50+randomR*Math.cos(rad), y = 50+randomR*Math.sin(rad);
+                let scale=0.8+Math.random()*0.4, rot=(Math.random()-0.5)*60;
+                el.style.setProperty('--x',x+'%'); el.style.setProperty('--y',y+'%'); el.style.setProperty('--rot',rot+'deg'); el.style.setProperty('--scale',scale); el.style.setProperty('--delay',(Math.random()*2)+'s');
+                el.onclick = () => { if(this.isPlaying) img===target ? this.handleCorrect(target) : this.handleWrong(container); };
                 container.appendChild(el);
             });
         },
-
-        createFireworks: function(element) {
-            let rect = element.getBoundingClientRect();
-            let cx = rect.left + rect.width / 2;
-            let cy = rect.top + rect.height / 2;
-            
-            let colors = ['#ff7e5f', '#feb47b', '#f9a826', '#2ecc71', '#a1c4fd', '#fff'];
-            
-            for(let i=0; i<12; i++) {
-                let spark = document.createElement('div');
-                spark.className = 'elt-spark';
-                let angle = (i * 30) * Math.PI / 180;
-                let dist = 60 + Math.random() * 40; // Сила разлета
-                
-                spark.style.setProperty('--tx', (Math.cos(angle) * dist) + 'px');
-                spark.style.setProperty('--ty', (Math.sin(angle) * dist) + 'px');
-                spark.style.background = colors[Math.floor(Math.random() * colors.length)];
-                spark.style.left = cx + 'px';
-                spark.style.top = cy + 'px';
-                
-                this.appArea.appendChild(spark);
-                setTimeout(() => spark.remove(), 800);
-            }
+        createFireworks: function(el) {
+            let r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+            let colors=['#ff7e5f','#feb47b','#f9a826','#2ecc71','#a1c4fd','#fff'];
+            for(let i=0;i<12;i++){let s=document.createElement('div');s.className='elt-spark';let a=(i*30)*Math.PI/180,d=60+Math.random()*40;s.style.setProperty('--tx',(Math.cos(a)*d)+'px');s.style.setProperty('--ty',(Math.sin(a)*d)+'px');s.style.background=colors[Math.floor(Math.random()*colors.length)];s.style.left=cx+'px';s.style.top=cy+'px';this.appArea.appendChild(s);setTimeout(()=>s.remove(),800);}
         },
-
         handleCorrect: function(targetImg) {
-            this.isPlaying = false;
-            clearInterval(this.timerInt);
-            
-            let allItems = document.querySelectorAll('.elt-item');
-            allItems.forEach(el => {
-                if(el.dataset.val === targetImg) {
-                    el.style.filter = "brightness(1.3) drop-shadow(0 0 15px #f9a826)";
-                    el.style.zIndex = "20";
-                    el.style.transform = "translate(-50%, -50%) rotate(0deg) scale(1.3)";
-                    this.createFireworks(el);
-                } else {
-                    el.style.opacity = "0.3"; 
-                }
+            this.isPlaying = false; clearInterval(this.timerInt);
+            document.querySelectorAll('.elt-item').forEach(el => {
+                if(el.dataset.val === targetImg){ el.style.filter="brightness(1.3) drop-shadow(0 0 15px #f9a826)"; el.style.zIndex="20"; el.style.transform="translate(-50%, -50%) rotate(0deg) scale(1.3)"; this.createFireworks(el); } 
+                else { el.style.opacity = "0.3"; }
             });
-            
-            setTimeout(() => {
-                this.currentRound++;
-                this.buildRound();
-            }, 1200);
+            setTimeout(() => { this.currentRound++; this.buildRound(); }, 1200);
         },
-
         handleWrong: function(container) {
-            container.classList.remove('shake');
-            void container.offsetWidth; 
-            container.classList.add('shake');
-            
-            this.lives--;
-            this.updateUI();
-            
-            if(this.lives <= 0) {
-                this.isPlaying = false;
-                clearInterval(this.timerInt);
-                setTimeout(() => document.getElementById('screen-over').classList.remove('elt-hidden'), 500);
-            }
+            container.classList.remove('shake'); void container.offsetWidth; container.classList.add('shake');
+            this.lives--; this.updateUI();
+            if(this.lives <= 0) { this.isPlaying = false; clearInterval(this.timerInt); setTimeout(() => document.getElementById('screen-over').classList.remove('elt-hidden'), 500); }
         },
-
-        win: function() {
-            this.isPlaying = false;
-            clearInterval(this.timerInt);
-            this.circleL.innerHTML = '';
-            this.circleR.innerHTML = '';
-            document.getElementById('screen-win').classList.remove('elt-hidden');
-        }
+        win: function() { this.isPlaying = false; clearInterval(this.timerInt); this.circleL.innerHTML = ''; this.circleR.innerHTML = ''; document.getElementById('screen-win').classList.remove('elt-hidden'); }
     };
-
     game.init();
 })();
 <\/script>
@@ -530,6 +370,7 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
         });
 
         // Initialize
+        updateImageCounter();
         debounceGenerate();
     </script>
 </body>
