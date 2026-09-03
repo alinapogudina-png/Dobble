@@ -84,16 +84,77 @@
         </div>
         <div class="flex-row">
             <div class="form-group" style="flex:1;">
+                <label>Шрифт заголовка</label>
+                <select id="titleFont" onchange="debounceGenerate()">
+                    <option value="'Fredoka', cursive" selected>Fredoka (Rounded & Playful)</option>
+                    <option value="'Poppins', sans-serif">Poppins (Modern Geometric)</option>
+                    <option value="'Comfortaa', cursive">Comfortaa (Soft & Cute)</option>
+                    <option value="'Montserrat', sans-serif">Montserrat (Classic Clean)</option>
+                    <option value="'Caveat', cursive">Caveat (Handwritten Bold)</option>
+                    <option value="'Kalam', cursive">Kalam (Chalkboard Style)</option>
+                    <option value="'Lexend', sans-serif">Lexend (Highly Readable)</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex:1; margin-bottom: 0;">
+                <div class="color-group" style="margin-top: 18px;">
+                    <label style="margin:0;">Цвет заголовка</label>
+                    <input type="color" id="titleColor" value="#6a0dad" onchange="debounceGenerate()">
+                </div>
+            </div>
+        </div>
+        <div class="flex-row">
+            <div class="form-group" style="flex:1;">
                 <label>Таймер на раунд (сек)</label>
                 <div style="display:flex; align-items:center; gap:10px;">
                     <input type="checkbox" id="useTimer" checked onchange="debounceGenerate()">
                     <input type="number" id="timeSec" value="15" min="3" max="120" style="width:100%;" onchange="debounceGenerate()">
                 </div>
             </div>
+            <div class="form-group" style="flex:1;">
+                <label>Количество жизней</label>
+                <input type="number" id="livesCount" value="3" min="1" max="10" onchange="debounceGenerate()">
+            </div>
+        </div>
+        <div class="flex-row">
+            <div class="form-group" style="flex:1;">
+                <label>Иконка жизни (Emoji или символ)</label>
+                <input type="text" id="livesIcon" value="❤️" oninput="debounceGenerate()">
+            </div>
             <div class="form-group" style="flex:1; margin-bottom: 0;">
                 <div class="color-group" style="margin-top: 18px;">
                     <label style="margin:0;">Цвет обводки кругов</label>
                     <input type="color" id="circleColor" value="#f9a826" onchange="debounceGenerate()">
+                </div>
+            </div>
+        </div>
+        <div class="flex-row">
+            <div class="form-group" style="flex:1; margin-bottom: 0;">
+                <div class="color-group">
+                    <label style="margin:0;">Цвет заливки кругов</label>
+                    <input type="color" id="circleBgColor" value="#ffffff" onchange="debounceGenerate()">
+                </div>
+            </div>
+            <div class="form-group" style="flex:1; margin-bottom: 0;">
+                <div class="color-group" style="display: flex; flex-direction: column; align-items: flex-start; gap: 5px;">
+                    <div style="display: flex; align-items: center; gap: 8px; width: 100%;">
+                        <input type="checkbox" id="useNeon" checked onchange="debounceGenerate()">
+                        <label style="margin:0;">Неоновое свечение</label>
+                    </div>
+                    <input type="color" id="neonColor" value="#f9a826" onchange="debounceGenerate()" style="width: 100%;">
+                </div>
+            </div>
+        </div>
+        <div class="flex-row">
+            <div class="form-group" style="flex:1; margin-bottom: 0;">
+                <div class="color-group">
+                    <label style="margin:0;">Цвет кнопок игры</label>
+                    <input type="color" id="btnColor" value="#f9a826" onchange="debounceGenerate()">
+                </div>
+            </div>
+            <div class="form-group" style="flex:1; margin-bottom: 0;">
+                <div class="color-group">
+                    <label style="margin:0;">Цвет текста кнопок</label>
+                    <input type="color" id="btnTextColor" value="#ffffff" onchange="debounceGenerate()">
                 </div>
             </div>
         </div>
@@ -236,7 +297,16 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
                 images: imgRaw,
                 useTimer: document.getElementById('useTimer').checked,
                 timeSec: parseInt(document.getElementById('timeSec').value) || 15,
+                livesCount: parseInt(document.getElementById('livesCount').value) || 3,
+                livesIcon: document.getElementById('livesIcon').value,
                 circleColor: document.getElementById('circleColor').value,
+                circleBgColor: document.getElementById('circleBgColor').value,
+                useNeon: document.getElementById('useNeon').checked,
+                neonColor: document.getElementById('neonColor').value,
+                btnColor: document.getElementById('btnColor').value,
+                btnTextColor: document.getElementById('btnTextColor').value,
+                titleFont: document.getElementById('titleFont').value,
+                titleColor: document.getElementById('titleColor').value,
                 winImg: document.getElementById('winImg').value,
                 winText: document.getElementById('winText').value,
                 btnTryText: document.getElementById('btnTryText').value,
@@ -252,7 +322,16 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
                 imagesList: document.getElementById('imagesList').value,
                 useTimer: document.getElementById('useTimer').checked,
                 timeSec: document.getElementById('timeSec').value,
+                livesCount: document.getElementById('livesCount').value,
+                livesIcon: document.getElementById('livesIcon').value,
                 circleColor: document.getElementById('circleColor').value,
+                circleBgColor: document.getElementById('circleBgColor').value,
+                useNeon: document.getElementById('useNeon').checked,
+                neonColor: document.getElementById('neonColor').value,
+                btnColor: document.getElementById('btnColor').value,
+                btnTextColor: document.getElementById('btnTextColor').value,
+                titleFont: document.getElementById('titleFont').value,
+                titleColor: document.getElementById('titleColor').value,
                 winImg: document.getElementById('winImg').value,
                 winText: document.getElementById('winText').value,
                 btnTryText: document.getElementById('btnTryText').value,
@@ -286,7 +365,16 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
                     }
                     if (data.useTimer !== undefined) document.getElementById('useTimer').checked = data.useTimer;
                     if (data.timeSec !== undefined) document.getElementById('timeSec').value = data.timeSec;
+                    if (data.livesCount !== undefined) document.getElementById('livesCount').value = data.livesCount;
+                    if (data.livesIcon !== undefined) document.getElementById('livesIcon').value = data.livesIcon;
                     if (data.circleColor !== undefined) document.getElementById('circleColor').value = data.circleColor;
+                    if (data.circleBgColor !== undefined) document.getElementById('circleBgColor').value = data.circleBgColor;
+                    if (data.useNeon !== undefined) document.getElementById('useNeon').checked = data.useNeon;
+                    if (data.neonColor !== undefined) document.getElementById('neonColor').value = data.neonColor;
+                    if (data.btnColor !== undefined) document.getElementById('btnColor').value = data.btnColor;
+                    if (data.btnTextColor !== undefined) document.getElementById('btnTextColor').value = data.btnTextColor;
+                    if (data.titleFont !== undefined) document.getElementById('titleFont').value = data.titleFont;
+                    if (data.titleColor !== undefined) document.getElementById('titleColor').value = data.titleColor;
                     if (data.winImg !== undefined) document.getElementById('winImg').value = data.winImg;
                     if (data.winText !== undefined) document.getElementById('winText').value = data.winText;
                     if (data.btnTryText !== undefined) document.getElementById('btnTryText').value = data.btnTryText;
@@ -339,22 +427,23 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
         function generateCode() {
             const conf = getInputs();
             let bgCss = conf.bgUrl ? `background: url('${conf.bgUrl}') center/cover no-repeat;` : `background: transparent;`;
+            let neonBoxShadow = conf.useNeon ? `box-shadow: 0 10px 30px rgba(0,0,0,0.15), inset 0 0 20px rgba(0,0,0,0.05), 0 0 20px ${conf.neonColor}, inset 0 0 15px ${conf.neonColor} !important;` : `box-shadow: 0 10px 30px rgba(0,0,0,0.15), inset 0 0 20px rgba(0,0,0,0.05) !important;`;
 
             const safeHtmlCode = `<!DOCTYPE html>
 <html lang="${conf.lang.toLowerCase()}">
 <head>
 <meta charset="UTF-8">
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@600;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600;800&family=Comfortaa:wght@400;700&family=Montserrat:wght@400;700&family=Caveat:wght@700&family=Kalam:wght@700&family=Lexend:wght@700&display=swap');
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
     #elt-app { position: absolute; inset: 0; font-family: 'Poppins', sans-serif; ${bgCss} user-select: none; box-sizing: border-box; display: flex; flex-direction: column; }
     * { box-sizing: border-box; }
     .elt-topbar { position: relative; width: 100%; height: 80px; display: flex; align-items: center; pointer-events: none; z-index: 10; margin-top: 15px;}
-    .elt-title-box { position: absolute !important; left: 25px !important; background: #fff !important; border-radius: 30px !important; padding: 6px 20px !important; font-family: 'Fredoka One', cursive !important; font-size: 26px !important; color: #6a0dad !important; box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important; border: 3px solid #6a0dad !important; white-space: nowrap !important; line-height: 1.2 !important; min-width: max-content !important; letter-spacing: 1px !important;}
+    .elt-title-box { position: absolute !important; left: 25px !important; background: #fff !important; border-radius: 30px !important; padding: 6px 20px !important; font-family: ${conf.titleFont} !important; font-size: 26px !important; color: ${conf.titleColor} !important; box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important; border: 3px solid ${conf.titleColor} !important; white-space: nowrap !important; line-height: 1.2 !important; min-width: max-content !important; letter-spacing: 1px !important;}
     .elt-lives { position: absolute !important; left: 50% !important; transform: translateX(-50%) !important; font-size: 32px !important; color: #ff4757 !important; display: flex !important; gap: 8px !important; white-space: nowrap !important;}
     .elt-timer-box { display: ${conf.useTimer ? 'flex' : 'none'} !important; position: absolute !important; right: 25px !important; background: #fff !important; border-radius: 30px !important; padding: 6px 20px !important; font-family: 'Fredoka One', cursive !important; font-size: 26px !important; color: #6a0dad !important; box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important; border: 3px solid #6a0dad !important; white-space: nowrap !important; line-height: 1.2 !important; min-width: max-content !important;}
     .elt-playarea { flex: 1; display: flex; justify-content: center; align-items: center; gap: 5vw; position: relative; overflow: hidden; padding-bottom: 20px;}
-    .elt-circle { width: 42vw; max-width: 450px; aspect-ratio: 1/1; background: #fff !important; border-radius: 50% !important; border: 8px solid ${conf.circleColor} !important; box-shadow: 0 10px 30px rgba(0,0,0,0.15), inset 0 0 20px rgba(0,0,0,0.05) !important; position: relative; transition: transform 0.3s;}
+    .elt-circle { width: 42vw; max-width: 450px; aspect-ratio: 1/1; background: ${conf.circleBgColor} !important; border-radius: 50% !important; border: 8px solid ${conf.circleColor} !important; ${neonBoxShadow} position: relative; transition: transform 0.3s;}
     .elt-circle.shake { animation: wrongShake 0.4s; border-color: #ff4757 !important; }
     @keyframes wrongShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
     .elt-item { position: absolute; width: 22%; height: 22%; object-fit: contain; cursor: pointer; pointer-events: auto; left: var(--x); top: var(--y); transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--scale)); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s; animation: gentleTwitch 4s infinite ease-in-out alternate; animation-delay: var(--delay); }
@@ -362,12 +451,12 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
     @keyframes gentleTwitch { 0% { transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--scale)); } 100% { transform: translate(-50%, -50%) rotate(calc(var(--rot) + 5deg)) scale(calc(var(--scale) + 0.05)); } }
     .elt-spark { position: absolute; width: 14px; height: 14px; border-radius: 50%; pointer-events: none; z-index: 100; animation: sparkExplode 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
     @keyframes sparkExplode { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; } }
-    .elt-overlay { position: absolute; inset: 0; background: rgba(43, 16, 85, 0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 50; text-align: center; padding: 20px; transition: 0.5s; pointer-events: auto;}
+    .elt-overlay { position: absolute; inset: 0; background: rgba(28, 28, 30, 0.85) !important; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 50; text-align: center; padding: 20px; transition: 0.5s; pointer-events: auto;}
     .elt-hidden { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; z-index: -10 !important; }
-    .elt-o-title { color: #f9a826; font-family: 'Fredoka One', cursive; font-size: clamp(30px, 6vw, 60px) !important; line-height: 1.2 !important; margin-bottom: 30px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); max-width: 95% !important; text-align: center !important;}
-    .elt-o-title.red { color: #ff4757; }
+    .elt-o-title { color: ${conf.titleColor} !important; font-family: ${conf.titleFont} !important; font-size: clamp(30px, 6vw, 60px) !important; line-height: 1.2 !important; margin-bottom: 30px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); max-width: 95% !important; text-align: center !important;}
+    .elt-o-title.red { color: #ff4757 !important; }
     .elt-o-img { width: 200px; height: 200px; object-fit: contain; margin-bottom: 20px; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-    .elt-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #f9a826, #ff7e5f) !important; color: #fff !important; font-family: 'Fredoka One', cursive !important; font-size: 28px !important; padding: 15px 40px !important; border: none !important; border-radius: 40px !important; cursor: pointer !important; transition: 0.2s !important; box-shadow: 0 8px 20px rgba(249, 168, 38, 0.5) !important; pointer-events: auto !important; white-space: nowrap !important; min-width: max-content !important; }
+    .elt-btn { display: inline-flex; align-items: center; justify-content: center; background: ${conf.btnColor} !important; color: ${conf.btnTextColor} !important; font-family: 'Fredoka One', cursive !important; font-size: 28px !important; padding: 15px 40px !important; border: none !important; border-radius: 40px !important; cursor: pointer !important; transition: 0.2s !important; box-shadow: 0 8px 20px rgba(0,0,0,0.3) !important; pointer-events: auto !important; white-space: nowrap !important; min-width: max-content !important; }
     .elt-btn:hover { transform: scale(1.05) translateY(-5px) !important; }
     @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
 </style>
@@ -376,7 +465,7 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
 <div id="elt-app">
     <div class="elt-topbar">
         <div class="elt-title-box">${conf.title}</div>
-        <div class="elt-lives" id="elt-lives">❤️❤️❤️</div>
+        <div class="elt-lives" id="elt-lives"></div>
         <div class="elt-timer-box" id="elt-timer-text">00:15</div>
     </div>
     <div class="elt-playarea"><div class="elt-circle" id="circle-left"></div><div class="elt-circle" id="circle-right"></div></div>
@@ -394,8 +483,11 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
 
     const RAW_IMAGES = ${JSON.stringify(conf.images)};
     const USE_TIMER = ${conf.useTimer}; const TIME_MAX = ${conf.timeSec};
+    const MAX_LIVES = ${conf.livesCount};
+    const LIVES_ICON = "${conf.livesIcon}";
+
     const game = {
-        roundsList: [], currentRound: 0, lives: 3, time: TIME_MAX, timerInt: null, isPlaying: false, 
+        roundsList: [], currentRound: 0, lives: MAX_LIVES, time: TIME_MAX, timerInt: null, isPlaying: false, 
         circleL: document.getElementById('circle-left'), circleR: document.getElementById('circle-right'), appArea: document.getElementById('elt-app'),
         init: function() { 
             this.roundsList = [...RAW_IMAGES].sort(()=>Math.random()-0.5); 
@@ -404,15 +496,15 @@ https://i.postimg.cc/B6T7ww1N/9.png</textarea>
             document.getElementById('btn-win-restart').addEventListener('click', () => this.restartGame());
         },
         updateUI: function() {
-            document.getElementById('elt-lives').innerText = "❤️".repeat(this.lives) || "💔";
+            document.getElementById('elt-lives').innerText = LIVES_ICON.repeat(this.lives) || "💔";
             if(USE_TIMER) {
                 let m=Math.floor(this.time/60), s=this.time%60; document.getElementById('elt-timer-text').innerText=(m<10?"0"+m:m)+":"+(s<10?"0"+s:s);
                 document.getElementById('elt-timer-text').style.color = this.time <= 5 ? "red" : "#6a0dad";
             }
         },
         startGame: function() { document.getElementById('screen-start').classList.add('elt-hidden'); this.restartGame(); },
-        restartGame: function() { document.getElementById('screen-win').classList.add('elt-hidden'); this.roundsList = [...RAW_IMAGES].sort(()=>Math.random()-0.5); this.currentRound = 0; this.lives = 3; this.buildRound(); },
-        restartRound: function() { document.getElementById('screen-over').classList.add('elt-hidden'); this.lives = 3; this.buildRound(); },
+        restartGame: function() { document.getElementById('screen-win').classList.add('elt-hidden'); this.roundsList = [...RAW_IMAGES].sort(()=>Math.random()-0.5); this.currentRound = 0; this.lives = MAX_LIVES; this.buildRound(); },
+        restartRound: function() { document.getElementById('screen-over').classList.add('elt-hidden'); this.lives = MAX_LIVES; this.buildRound(); },
         startTimer: function() {
             clearInterval(this.timerInt);
             this.timerInt = setInterval(() => {
